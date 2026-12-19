@@ -12,7 +12,8 @@ function sheet(i,large=false){
  <h4>How it works</h4><ol>${[one,two,three].map(t=>'<li>'+t+'</li>').join('')}</ol>
  <h4>Tools &amp; technologies</h4><div class="skills">${[...new Set((p.tech+' · '+tools).split(' · '))].map(t=>'<span>'+t+'</span>').join('')}</div>
  <h4>Engineering notes</h4><p class="note">${note}</p>
- <a class="btn fill" target="_blank" rel="noopener" href="${url(p)}">View on GitHub ↗</a></div>`
+ <a class="btn fill" target="_blank" rel="noopener" href="${url(p)}">View on GitHub ↗</a> 
+ ${p.repo==='rescue-drone' ? '<a class="btn" href="https://www.youtube.com/watch?v=_5looDQ8a0s" target="_blank" rel="noopener noreferrer" aria-label="Watch the Smart India Hackathon rescue drone on YouTube">▶ Watch on YouTube</a>' : ''}</div>`
 }
 function select(i){
  if(panel.dataset.project===String(i))return
