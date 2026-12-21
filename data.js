@@ -1,5 +1,15 @@
 const projects = [
   {
+  "name": "CareFlow · AI Hospital Reception",
+  "repo": "careflow_hospital_reception_ai",
+  "description": "Patients can speak or type to Mira to book a visit, check their queue position and find the right room.",
+  "tech": "React · Node.js · SQLite",
+  "image": "careflow.webp",
+  "fit": true,
+  "secondImage": "careflow-login.webp",
+  "live": "https://careflowhospitalreceptionai.vercel.app/"
+},
+  {
     "name": "ASTRA-SENSE X",
     "repo": "space",
     "description": "A spacecraft safety prototype that uses impact sensors to detect structural damage and test compartment isolation.",

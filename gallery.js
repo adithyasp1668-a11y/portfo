@@ -3,6 +3,9 @@ const desktop=matchMedia('(min-width:951px) and (hover:hover)')
 const url=p=>'https://github.com/adithyasp1668-a11y/'+p.repo
 const num=i=>String(i+1).padStart(2,'0')
 const picture=p=>p.image?'<img loading="lazy" class="'+(p.fit?'fit':'')+'" alt="'+p.name+'" src="'+p.image+'">':'<div class="art" aria-hidden="true">&lt;'+p.name.slice(0,2)+'/&gt;</div>'
+function demoLink(p,compact=false){
+ return p.live ? `<a class="${compact?'demo':'btn'}" target="_blank" rel="noopener noreferrer" href="${p.live}">Live demo ↗</a>` : ''
+}
 function sheet(i,large=false){
  const p=projects[i], [why,one,two,three,note,tools]=stories[p.repo]
  return `<div class="sheet">${large&&p.image?picture(p):''}
@@ -12,7 +15,8 @@ function sheet(i,large=false){
  <h4>How it works</h4><ol>${[one,two,three].map(t=>'<li>'+t+'</li>').join('')}</ol>
  <h4>Tools &amp; technologies</h4><div class="skills">${[...new Set((p.tech+' · '+tools).split(' · '))].map(t=>'<span>'+t+'</span>').join('')}</div>
  <h4>Engineering notes</h4><p class="note">${note}</p>
- <a class="btn fill" target="_blank" rel="noopener" href="${url(p)}">View on GitHub ↗</a> 
+ <a class="btn fill" target="_blank" rel="noopener" href="${url(p)}">View on GitHub ↗</a> ${demoLink(p)}
+ ${large && p.secondImage ? '<h4>Patient sign-in · Demo</h4><img src="'+p.secondImage+'" alt="CareFlow demo sign-in for Lotus Hospital">' : ''} 
  ${p.repo==='rescue-drone' ? '<a class="btn" href="https://www.youtube.com/watch?v=_5looDQ8a0s" target="_blank" rel="noopener noreferrer" aria-label="Watch the Smart India Hackathon rescue drone on YouTube">▶ Watch on YouTube</a>' : ''}</div>`
 }
 function select(i){
@@ -42,7 +46,7 @@ function show(all){
  projects.slice(0,all?projects.length:6).forEach((p,i)=>{
   const card=document.createElement('article')
   card.className='card'
-  card.innerHTML=`<button aria-haspopup="dialog" aria-label="Explore ${p.name}">${picture(p)}<span class="tag">${num(i)}</span><strong>${p.name}</strong></button><p>${p.description}</p><div class="bar"><button aria-haspopup="dialog" aria-label="Read about ${p.name}">Details ＋</button><a href="${url(p)}" target="_blank" rel="noopener" aria-label="${p.name} on GitHub">GitHub ↗</a></div>`
+  card.innerHTML=`<button aria-haspopup="dialog" aria-label="Explore ${p.name}">${picture(p)}<span class="tag">${num(i)}</span><strong>${p.name}</strong></button><p>${p.description}</p><div class="bar"><button aria-haspopup="dialog" aria-label="Read about ${p.name}">Details ＋</button>${demoLink(p,true)}<a href="${url(p)}" target="_blank" rel="noopener" aria-label="${p.name} on GitHub">GitHub ↗</a></div>`
   card.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&!modal.open)select(i)})
   card.addEventListener('focusin',()=>select(i))
   card.onclick=e=>{if(!e.target.closest('a'))openDetails(i)}
