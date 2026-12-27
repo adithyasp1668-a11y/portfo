@@ -1,40 +1,737 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adithya S P — VLSI, Embedded Systems &amp; Full-Stack Development</title>
-<style>
-@font-face{font-family:space;src:url(font.woff2)}*{box-sizing:border-box}html{scroll-behavior:smooth;--o:#ff712d}body{margin:0;background:#070708;color:#faf8f4;font:16px space,Arial}a,button{color:inherit;text-decoration:none;transition:.24s}button{background:none;font:inherit;cursor:pointer}header,nav,.row,footer,.foot{display:flex;align-items:center;gap:30px}header,footer,.foot{justify-content:space-between}header{height:100px;position:relative;z-index:2}nav a:hover,footer a:hover,b,.label{color:var(--o)}header,.hero,section,footer,.foot{width:87%;max-width:1480px;margin:auto}.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-1px}.btn{display:inline-flex;align-items:center;gap:20px;padding:15px 24px;border-radius:40px;border:1px solid #ffffff45;font-weight:600;font-size:15px}.btn:hover,.fill{background:var(--o);color:black;border-color:var(--o)}.fill:hover{background:white;border-color:white}header .btn{padding:11px 21px}.intro{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 46%,#26110877,transparent 49%)}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y}.hero{min-height:max(560px,calc(100svh - 194px));display:flex;align-items:center;pointer-events:none}.hero a{pointer-events:auto}.label,.foot{font:12px monospace;letter-spacing:2px;text-transform:uppercase}.label:before{content:'';display:inline-block;width:36px;height:1px;background:currentColor;vertical-align:middle;margin-right:14px}h1,h2,h3,p{margin:0}h1{font-size:min(8.45vw,146px);letter-spacing:-.085em;line-height:1.06;margin:22px 0 14px -0.05em;font-weight:650}h3{font-weight:500;font-size:clamp(20px,2vw,35px);letter-spacing:-.045em}p{color:#aaa9ad;line-height:1.65;max-width:440px;margin:19px 0 33px;font-size:18px}.hero .row{gap:14px}.foot{height:94px;color:#bbb;font-size:11px}.foot a:hover{color:white}section{padding:95px 0;border-top:1px solid #29292a}h2{font-size:clamp(44px,6vw,94px);letter-spacing:-.07em;margin:16px 0 40px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:42px 24px}img,.art{width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:14px;display:grid;place-items:center;background:radial-gradient(ellipse at bottom,#54200c,#151414 75%);font-size:60px;color:var(--o)}article{transition:.3s}article:hover{transform:translateY(-6px)}article h3{margin-top:16px}article p{font-size:16px;margin:10px 0}small{color:#ffa473}#more{margin-top:40px}.split{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.skills{display:flex;flex-wrap:wrap;gap:8px}.skills span{border:1px solid #333;padding:8px 14px;border-radius:22px}footer{padding:34px 0;border-top:1px solid #333}#cursor{display:none}
-@media(pointer:fine){body,button,a,canvas{cursor:none}#cursor{position:fixed;pointer-events:none;border:1px solid #ff873f;width:29px;height:29px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(#ff772d 2px,transparent 3px);z-index:10;transition:width .2s,height .2s}#cursor.big{width:48px;height:48px;background:#ff722733}}
-@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}nav{gap:15px}.hero p{width:45vw}}
-@media(max-width:700px){header{height:75px}nav{display:none}.hero{align-items:start;padding-top:42px;min-height:calc(390px + 91vw)}h1{font-size:16vw}.hero p{width:100%;font-size:16px;margin:12px 0 20px}.btn{padding:13px 17px;gap:10px;font-size:14px}.grid,.split{grid-template-columns:1fr;gap:32px}.foot{height:68px;font-size:9px;letter-spacing:1px}.foot .row,footer .row{gap:12px}.foot>a{display:none}section{padding:60px 0}footer{font-size:14px}.label{font-size:10px}#contact a{font-size:min(4.6vw,18px);gap:6px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.portrait{aspect-ratio:4/5;object-position:center;max-width:540px;justify-self:center}.fit{object-fit:contain;background:#111216;border:1px solid #28282b}#about p,.domains p{max-width:62ch;margin:14px 0 22px;color:#c1bfc2}
-.domains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,86px);align-items:start}
-.domains h4{font-size:17px;color:#ff975e;margin:24px 0 12px}
-.domains h3{font-size:clamp(26px,3vw,44px)}
-.domains small{display:block;margin:20px 0 8px}
-.domains .skills{font-size:15px}
-.domains a,#about p a{color:#ff995c;text-decoration:underline;text-underline-offset:4px}
-.domains a:hover,#about p a:hover{color:#fff}
-#skills .domains>div{border-top:2px solid var(--o);padding-top:24px}
-#about .row{gap:12px;flex-wrap:wrap}
-.hero h3{max-width:47vw;font-size:clamp(18px,1.9vw,32px)}@media(max-width:860px){.domains,#about{grid-template-columns:1fr;gap:32px}.hero h3{font-size:18px;max-width:44vw}}
-@media(max-width:700px){.hero h3{max-width:88vw}.hero{min-height:calc(410px + 91vw)}}
-#about strong{color:#fff}#rescue img{object-fit:contain;background:#111}#rescue .label{letter-spacing:1px}.hero h3 strong{color:var(--o);font-weight:700}.hero h3 span{white-space:nowrap}.hero h3{font-size:clamp(17px,1.64vw,29px);line-height:1.45}@media(max-width:700px){.hero{min-height:calc(460px + 91vw)}} </style><link rel="stylesheet" href="gallery.css">
-<div id="cursor"></div><div class=intro id=home><canvas aria-hidden=true></canvas>
-<header><a class=logo href=#home><svg width=40 height=36 viewBox="0 0 40 36" fill="#ff712d"><path d="M0 33 17 3h7L7 33zm12 0L26 9l14 24h-9l-5-10-6 10z"/></svg>Adithya</a><nav><a href=#projects>Projects</a><a href=#about>About</a><a href=#skills>Skills</a><a href=#awards>Achievements</a></nav><a class=btn href=#contact>Let's talk <b>↗</b></a></header>
-<div class=hero><div><div class=label>Hello, I'm</div><h1>Adithya S P<b>.</b></h1><h3><strong>VLSI</strong> <span><b>×</b> Embedded Systems</span> <span><b>×</b> Full-Stack Development</span></h3><p>IEEE EMBS Technical Lead in Bengaluru. My primary focus is VLSI design and verification. I’m open to hardware and software internships.</p><div class=row><a class="btn fill" href=#projects>View projects <span>↓</span></a><a class=btn href=#about>About me ↗</a></div></div></div>
-<div class=foot><div class=row><a href="https://github.com/adithyasp1668-a11y">GitHub ↗</a><a href="https://www.linkedin.com/in/adithya-s-p-066628357/">LinkedIn ↗</a></div><a href=#projects>↓ Scroll to explore</a><span>⟷ Drag to rotate</span></div></div>
-<section id=projects><div class=label>01 / Projects</div><h2>Selected work<b>.</b></h2><p id=hint></p><div class=gallery><div><div class=grid id=cards></div><button class=btn id=more aria-controls=cards></button></div><aside id=preview class=panel aria-label="Project preview" tabindex="0"></aside></div><dialog class=panel id=detail><div class=closebar><small>Project details</small><button autofocus>Close ×</button></div><div class=body></div></dialog></section>
-<section id=about class=split><img class=portrait loading=lazy src="portrait.webp" alt="Adithya S P"><div><div class=label>02 / About me</div><h2>From code<br>to circuits<b>.</b></h2><p>I’m Adithya, an engineering student in Bengaluru. I build embedded systems that turn sensor readings into decisions, from detecting an overheating charger to finding someone calling for help.</p>
-<p>For <a href="#awards">SafeCharge</a>, I worked directly with the <strong>PYNQ-Z2 FPGA board</strong>. Our ESP32 sent voltage, current and temperature readings over UART. The FPGA flagged faults while a Flask dashboard showed live measurements.</p>
-<p>I also helped build an <a href="#rescue">autonomous, sound-based rescue drone</a>. We paired two microphones with computer vision to help locate people who may be hard to see. Our team was <strong>one of 45 teams shortlisted for the Smart India Hackathon</strong>.</p>
-<p>As Technical Lead for IEEE EMBS at BMSIT, I help students develop their own projects. I’m looking for a hardware or software internship where I can contribute to embedded systems, digital design or full-stack development.</p>
-<div class=row><a class="btn fill" href="#contact">Get in touch ↗</a><a class=btn href="https://www.linkedin.com/in/adithya-s-p-066628357/">LinkedIn ↗</a></div></div></section>
-<section class=domains id=background>
-<div><div class=label>Leadership</div><small>January 2026 – Present · Bengaluru</small><h3>Technical Lead</h3><h4>IEEE EMBS BMSIT</h4><p>I organize technical learning events and support student projects, helping teams turn ideas into working prototypes.</p><h4>Engineering & leadership</h4><div class=skills><span>Engineering</span><span>Technical leadership</span><span>Technical project leadership</span></div><p>On <a href="https://github.com/adithyasp1668-a11y/SZK-AeroX">SZK-AeroX ↗</a>, I collaborated with Rithesh S and Harshit N M to present a search and rescue drone through an interactive website.</p></div>
-<div><div class=label>Education</div><small>October 2024 – August 2028 (expected)</small><h3>BMS Institute of Technology and Management</h3><p>Electrical, Electronics and Communications Engineering</p><h4>Sri Adichunchanagiri Independence PU College</h4><p>Class XII · 96%<br>I also played football at college.</p></div></section>
-<section id=skills><div class=label>Technical skills</div><h2>Hardware &amp; software<b>.</b></h2><div class=domains><div><h3>Hardware</h3><p>I work with the PYNQ-Z2 FPGA board and ESP32. In SystemVerilog, I built and simulated two eight-tap FIR filters and formally verified the pipelined design’s output timing.</p><a href="https://github.com/adithyasp1668-a11y/FIR-Digital-Filter">Explore the FIR filter ↗</a><h4>Digital design</h4><div class=skills><span>Very-Large-Scale Integration (VLSI)</span><span>RTL design</span><span>Digital electronics</span><span>Hardware architecture</span><span>CMOS</span><span>SystemVerilog</span><span>FPGA</span><span>PYNQ-Z2 FPGA board</span><span>Static timing analysis</span></div><h4>Embedded systems</h4><div class=skills><span>Embedded systems</span><span>ESP32</span><span>Arduino</span><span>Raspberry Pi</span><span>UART</span><span>PCB design</span><span>KiCad</span></div><h4>Robotics & sensing</h4><div class=skills><span>Pixhawk</span><span>Dual INMP441 microphones</span><span>RPLIDAR A1M8</span><span>Ultrasonic sensing</span><span>Sensor fusion</span><span>Autonomous navigation</span></div><h4>Simulation & verification</h4><div class=skills><span>Vivado</span><span>Verilator</span><span>GTKWave</span><span>SymbiYosys</span><span>Formal verification</span><span>Z3</span></div></div><div><h3>Software</h3><p>I build full-stack applications and use computer vision to identify road damage in camera images.</p><a href="https://github.com/adithyasp1668-a11y/pothole">Explore pothole detection ↗</a><h4>Programming & software design</h4><div class=skills><span>Python</span><span>Software design</span><span>Java DSA</span><span>Data structures and algorithms</span><span>JavaScript</span><span>TypeScript</span><span>Git</span><span>Kali Linux</span></div><h4>Full-stack development</h4><div class=skills><span>Front-end development</span><span>HTML</span><span>CSS</span><span>UI design</span><span>React.js</span><span>Next.js</span><span>Three.js</span><span>Node.js</span><span>Flask</span><span>SQL</span><span>MongoDB</span></div><h4>AI & data science</h4><div class=skills><span>Edge AI</span><span>Computer vision</span><span>Directional audio processing</span><span>Generative AI</span><span>LangChain</span><span>LangGraph</span><span>PyTorch</span><span>scikit-learn</span><span>OpenCV</span><span>YOLOv8</span><span>NumPy</span><span>pandas</span><span>Matplotlib</span></div></div></div></section><section id=awards class=split><img src=award.webp alt="VLSI hackathon team award"><div><div class=label>03 / Achievements</div><h2>Third place<b>.</b></h2><h3>VLSI Technovation 2K26</h3><p>Our team, LogicNova, earned third place with SafeCharge, a system that tracks voltage, current and temperature to flag unsafe adapter conditions.</p><a class=btn href=https://github.com/adithyasp1668-a11y/safecharge>Explore SafeCharge ↗</a></div></section>
-<section id=rescue class=split><img loading=lazy src="rescue-drone.webp" alt="Autonomous rescue drone project"><div><div class=label>Smart India Hackathon</div><h2>1 of 45 teams<b>.</b></h2><h3>Autonomous sound-based rescue drone</h3><p>We made the shortlist with a drone designed to locate people who can be heard but are hard to see. Our prototype uses two INMP441 microphones to estimate the direction of a call for help. It combines audio cues with camera detections, while LiDAR and ultrasonic sensors help the drone detect obstacles.</p><div class=row style="flex-wrap:wrap;gap:12px"><a class="btn fill" href="https://www.youtube.com/watch?v=_5looDQ8a0s" target="_blank" rel="noopener noreferrer" aria-label="Watch the Smart India Hackathon rescue drone on YouTube">▶ Watch on YouTube</a><a class=btn href="https://github.com/adithyasp1668-a11y/rescue-drone">Explore the drone ↗</a></div></div></section>
-<section id=contact><div class=label>04 / Contact</div><h2>Let's build together<b>.</b></h2><div class="row" style="flex-wrap:wrap;gap:16px"><a class="btn fill" href=mailto:adithyasp1668@gmail.com>adithyasp1668@gmail.com ↗</a><a class="btn" href="tel:+918277239311">Call +91 82772 39311 ↗</a></div></section>
-<footer>© Adithya S P<div class=row></div><a href=#home>Top ↑</a></footer>
-<script src=scene.js></script><script src=data.js></script><script>
-document.querySelector('footer .row').innerHTML=document.querySelector('.foot .row').innerHTML
-</script><script src="stories.js"></script><script src="gallery.js"></script></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Adithya S P — VLSI, Embedded Systems, AI &amp; Full-Stack Engineering</title>
+    <meta
+      name="description"
+      content="Explore Adithya S P’s engineering work in FPGA verification, embedded systems, applied AI and web development, with live demos, project notes and five résumés."
+    />
+    <meta name="theme-color" content="#070708" />
+    <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="portfolio.css" />
+    <link rel="stylesheet" href="gallery.css" />
+  </head>
+  <body>
+    <div id="cursor"></div>
+    <a class="skip" href="#projects">Skip to projects</a>
+    <div class="intro" id="home">
+      <header>
+        <div class="wrap row">
+          <a class="logo row" href="#home"
+            ><svg width="43" height="36" viewBox="0 0 44 38" aria-hidden="true">
+              <path fill="currentColor" d="M0 35 18 3h8L8 35zm13 0L28 9l15 26H25l-4-7h10l-3-5-7 12z" /></svg
+            >Adithya S P</a
+          >
+          <nav id="nav" aria-label="Main">
+            <a href="#home" aria-current="location">Home</a><a href="#about">About</a
+            ><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#awards">Achievements</a
+            ><a href="#resumes">Resumes</a>
+          </nav>
+          <a class="btn" href="#contact">Contact Me ↗</a>
+          <button id="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">
+            ☰
+          </button>
+        </div>
+      </header>
+      <div class="hero wrap">
+        <div class="copy">
+          <div class="label">Hello, I'm</div>
+          <h1>ADITHYA S P<b>.</b></h1>
+          <div class="roles">Engineer <b>|</b> Developer <b>|</b> Technology Enthusiast</div>
+          <p>
+            I work across <strong>VLSI design</strong>, embedded systems, artificial intelligence and
+            full-stack development.
+          </p>
+          <p>
+            I enjoy building practical solutions by combining hardware, software and intelligent technologies.
+          </p>
+          <div class="actions row">
+            <a class="btn fill" href="#projects"
+              >Explore Projects
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h15m-6-6 6 6-6 6" /></svg></a
+            ><a class="btn" href="#resumes"
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 2h8l5 5v15H5V2z M14 2v6h5M9 12h6M9 16h4" /></svg
+              >View Resumes</a
+            >
+          </div>
+        </div>
+        <div class="visual">
+          <canvas
+            aria-label="Interactive three-dimensional wireframe knot. Drag or use the arrow keys to rotate."
+            tabindex="0"
+          ></canvas>
+          <div class="spin"><span>⟷</span> Drag to rotate</div>
+        </div>
+      </div>
+      <div class="foot wrap row">
+        <div class="social row">
+          <a href="https://github.com/adithyasp1668-a11y" aria-label="GitHub"
+            ><svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M9 22v-4c-4 1-4-2-6-2m12 6v-4c0-1-.4-2-1-2 3-.4 6-1.4 6-6 0-1-.3-2-1.3-3 .4-1 .4-2 0-3-1 0-2 .3-3.3 1a13 13 0 0 0-7 0Q6 3.5 5 4c-.4 1-.4 2 0 3Q3.5 8.5 4 11q.3 4 6 5c-.6.5-1 1-1 2"
+              /></svg
+            >GitHub ↗</a
+          ><a href="https://www.linkedin.com/in/adithya-s-p-066628357/" aria-label="LinkedIn"
+            ><svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 3h18v18H3z M7 10v7M7 7v.3M11 17v-7m0 3c0-4 6-4 6 0v4" /></svg
+            >LinkedIn ↗</a
+          >
+        </div>
+        <a href="#about" class="scroll">↓ &nbsp; Scroll to explore</a
+        ><span class="available">Open to internships</span>
+      </div>
+    </div>
+    <main>
+      <section id="about" class="about wrap">
+        <figure>
+          <img class="portrait" loading="lazy" src="portrait.webp" alt="Adithya S P" />
+          <figcaption>Bengaluru, India</figcaption>
+        </figure>
+        <div>
+          <div class="label">01 / About me</div>
+          <h2>From code to circuits<b>.</b></h2>
+          <p>
+            I’m studying Electronics and Communication Engineering at BMS Institute of Technology and
+            Management (BMSIT). My first interest is VLSI design and verification. I like figuring out why a
+            circuit that passes a test can still fail in use.
+          </p>
+          <p>
+            For <a href="#awards">SafeCharge</a>, I worked directly with the
+            <strong>PYNQ-Z2 FPGA board</strong>. Our ESP32 sent voltage, current and temperature readings over
+            UART. The FPGA flagged faults while a Flask dashboard showed live measurements.
+          </p>
+          <p>
+            I also helped build an <a href="#rescue">autonomous, sound-based rescue drone</a>. We paired two
+            microphones with computer vision to help locate people who may be hard to see. Our team was
+            <strong>one of 45 teams shortlisted for the Smart India Hackathon</strong>.
+          </p>
+
+          <p>
+            As Technical Lead at IEEE EMBS, I help other students plan projects, explain design choices and
+            work through bugs together. I’m looking for an internship where I can keep learning new tools and
+            bring hardware and software together.
+          </p>
+          <div class="actions row">
+            <a class="btn fill" href="#contact">Get in touch ↗</a
+            ><a class="btn" href="https://www.linkedin.com/in/adithya-s-p-066628357/">LinkedIn ↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="domains">
+        <div class="label">02 / Specializations</div>
+        <h2>Engineering disciplines<b>.</b></h2>
+        <div class="tiles">
+          <article class="tile tilt d0">
+            <div class="symbol">
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M5 5h14v14H5z M9 9h6v6H9z M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3"
+                />
+              </svg>
+            </div>
+            <h3>VLSI Design</h3>
+            <p>
+              I write RTL and testbenches in Verilog and SystemVerilog. For my eight-tap FIR filter, I
+              compared direct and pipelined architectures and verified when the output becomes valid.
+            </p>
+            <a href="https://github.com/adithyasp1668-a11y/FIR-Digital-Filter">FIR digital filter ↗</a>
+          </article>
+          <article class="tile tilt d1">
+            <div class="symbol">
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 3h18v18H3z M6 6h6v6H6z M12 9h5V6M9 12v5h8m-3-3h3" />
+              </svg>
+            </div>
+            <h3>Embedded Systems</h3>
+            <p>
+              I connect sensors to ESP32, Arduino and Raspberry Pi boards. On SafeCharge, the ESP32 sends
+              measurements over UART to a PYNQ-Z2 FPGA for fault detection.
+            </p>
+            <a href="https://github.com/adithyasp1668-a11y/safecharge">SafeCharge ↗</a>
+          </article>
+          <article class="tile tilt d2">
+            <div class="symbol">
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3 3 9v7l9 5 9-5V9z M3 9l9 5 9-5M12 14v7M12 3v6l-5 3m5-3 5 3" />
+              </svg>
+            </div>
+            <h3>AI & Machine Learning</h3>
+            <p>
+              I use Python and OpenCV to investigate how models interpret camera images. My road monitoring
+              prototype displays YOLO detections so a person can inspect each candidate.
+            </p>
+            <a href="https://github.com/adithyasp1668-a11y/pothole">Pothole detection ↗</a>
+          </article>
+          <article class="tile tilt d3">
+            <div class="symbol">
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+              </svg>
+            </div>
+            <h3>Full-Stack Development</h3>
+            <p>
+              I build React interfaces and the services behind them. CareFlow connects a browser conversation
+              to appointment scheduling, queue updates and QR visit passes.
+            </p>
+            <a href="https://github.com/adithyasp1668-a11y/careflow_hospital_reception_ai">CareFlow ↗</a>
+          </article>
+        </div>
+      </section>
+      <section id="projects" class="wrap">
+        <div class="label">03 / Projects</div>
+        <h2>Selected work<b>.</b></h2>
+        <p id="hint"></p>
+        <div class="gallery">
+          <div>
+            <div class="grid" id="cards"></div>
+            <button class="btn" id="more" aria-controls="cards"></button>
+          </div>
+          <aside id="preview" class="panel" aria-label="Project preview" tabindex="0"></aside>
+        </div>
+        <dialog class="panel" id="detail">
+          <div class="closebar"><small>Project details</small><button autofocus>Close ×</button></div>
+          <div class="body"></div>
+        </dialog>
+      </section>
+
+      <section class="wrap" id="resumes">
+        <div class="label">04 / Resumes</div>
+        <h2>Explore My Professional Profiles<b>.</b></h2>
+        <div class="profiles">
+          <article class="profile tilt">
+            <div class="symbol">
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M5 5h14v14H5z M9 9h6v6H9z M8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3"
+                />
+              </svg>
+            </div>
+            <div>
+              <h3>VLSI Design & Verification</h3>
+              <p>RTL, functional and formal verification, FPGA synthesis and timing analysis.</p>
+            </div>
+            <div class="row actions">
+              <a
+                class="btn"
+                href="assets/resumes/Adithya-SP-VLSI.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View VLSI Design & Verification resume"
+                >View Resume ↗</a
+              ><a
+                href="assets/resumes/Adithya-SP-VLSI.pdf"
+                download
+                class="download row"
+                aria-label="Download VLSI Design & Verification PDF"
+                ><svg
+                  aria-hidden="true"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+                </svg>
+                Download PDF</a
+              >
+            </div>
+          </article>
+          <article class="profile tilt">
+            <div class="symbol">
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 3h18v18H3z M6 6h6v6H6z M12 9h5V6M9 12v5h8m-3-3h3" />
+              </svg>
+            </div>
+            <div>
+              <h3>Embedded Systems</h3>
+              <p>Firmware, sensor interfaces, robotics and hardware integration.</p>
+            </div>
+            <div class="row actions">
+              <a
+                class="btn"
+                href="assets/resumes/Adithya-SP-Embedded.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View Embedded Systems resume"
+                >View Resume ↗</a
+              ><a
+                href="assets/resumes/Adithya-SP-Embedded.pdf"
+                download
+                class="download row"
+                aria-label="Download Embedded Systems PDF"
+                ><svg
+                  aria-hidden="true"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+                </svg>
+                Download PDF</a
+              >
+            </div>
+          </article>
+          <article class="profile tilt">
+            <div class="symbol">
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3 3 9v7l9 5 9-5V9z M3 9l9 5 9-5M12 14v7M12 3v6l-5 3m5-3 5 3" />
+              </svg>
+            </div>
+            <div>
+              <h3>AI & Machine Learning</h3>
+              <p>Computer vision, generative AI and language model applications.</p>
+            </div>
+            <div class="row actions">
+              <a
+                class="btn"
+                href="assets/resumes/Adithya-SP-AI-ML.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View AI & Machine Learning resume"
+                >View Resume ↗</a
+              ><a
+                href="assets/resumes/Adithya-SP-AI-ML.pdf"
+                download
+                class="download row"
+                aria-label="Download AI & Machine Learning PDF"
+                ><svg
+                  aria-hidden="true"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+                </svg>
+                Download PDF</a
+              >
+            </div>
+          </article>
+          <article class="profile tilt">
+            <div class="symbol">
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
+              </svg>
+            </div>
+            <div>
+              <h3>Full-Stack Development</h3>
+              <p>React interfaces, backend services, REST APIs and databases.</p>
+            </div>
+            <div class="row actions">
+              <a
+                class="btn"
+                href="assets/resumes/Adithya-SP-Full-Stack.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View Full-Stack Development resume"
+                >View Resume ↗</a
+              ><a
+                href="assets/resumes/Adithya-SP-Full-Stack.pdf"
+                download
+                class="download row"
+                aria-label="Download Full-Stack Development PDF"
+                ><svg
+                  aria-hidden="true"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+                </svg>
+                Download PDF</a
+              >
+            </div>
+          </article>
+          <article class="profile tilt">
+            <div class="symbol">
+              <svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 3v18h18 M8 16v-4 M13 16V6 M18 16V9" />
+              </svg>
+            </div>
+            <div>
+              <h3>Data Science</h3>
+              <p>Data cleaning, exploratory analysis, visualization and predictive models.</p>
+            </div>
+            <div class="row actions">
+              <a
+                class="btn"
+                href="assets/resumes/Adithya-SP-Data-Science.pdf"
+                target="_blank"
+                rel="noopener"
+                aria-label="View Data Science resume"
+                >View Resume ↗</a
+              ><a
+                href="assets/resumes/Adithya-SP-Data-Science.pdf"
+                download
+                class="download row"
+                aria-label="Download Data Science PDF"
+                ><svg
+                  aria-hidden="true"
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+                </svg>
+                Download PDF</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="wrap" id="skills">
+        <div class="label">05 / Skills</div>
+        <h2>Technical skills<b>.</b></h2>
+        <div class="matrix">
+          <div>
+            <h3>VLSI & digital design</h3>
+            <p>
+              Verilog, SystemVerilog, RTL design, digital electronics, FPGA, CMOS, pipelining, hardware
+              architecture
+            </p>
+          </div>
+          <div>
+            <h3>Simulation & verification</h3>
+            <p>
+              Vivado, Icarus Verilog, Verilator, Yosys, GTKWave, SymbiYosys, Z3, testbenches, functional
+              verification, coverage analysis, static timing analysis
+            </p>
+          </div>
+          <div>
+            <h3>Embedded systems</h3>
+            <p>
+              ESP32, Arduino, Raspberry Pi, real-time systems, IoT, hardware interfacing, UART, SPI, sensor
+              integration
+            </p>
+          </div>
+          <div>
+            <h3>Hardware & electronics</h3>
+            <p>
+              PYNQ-Z2 FPGA, KiCad, PCB design, robotics, Pixhawk, dual INMP441 microphones, RPLIDAR A1M8,
+              ultrasonic sensing, sensor fusion, autonomous navigation
+            </p>
+          </div>
+          <div>
+            <h3>Programming languages</h3>
+            <p>Embedded C, C++, Python, Java and DSA, JavaScript, TypeScript, SQL</p>
+          </div>
+          <div>
+            <h3>Frontend development</h3>
+            <p>HTML, CSS, React.js, Next.js, Tailwind CSS, Three.js, UI design</p>
+          </div>
+          <div>
+            <h3>Backend development</h3>
+            <p>Node.js, Express, Flask, FastAPI, REST APIs, software design</p>
+          </div>
+          <div>
+            <h3>AI & machine learning</h3>
+            <p>
+              Machine learning, deep learning, generative AI, LangChain, LangGraph, PyTorch, scikit-learn,
+              computer vision, OpenCV, YOLOv8, edge AI, directional audio processing, pandas, NumPy,
+              Matplotlib
+            </p>
+          </div>
+          <div>
+            <h3>Development tools</h3>
+            <p>Git, GitHub, Arduino IDE, Vite, Kali Linux</p>
+          </div>
+          <div>
+            <h3>Database & cloud technologies</h3>
+            <p>MongoDB, PostgreSQL, SQLite, Firebase, Supabase, Vercel</p>
+          </div>
+          <div>
+            <h3>Working with others</h3>
+            <p>
+              Communication, team collaboration, leadership, technical project management, problem solving,
+              adaptability, critical thinking and technical presentation
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="background">
+        <div class="label">06 / Background</div>
+        <h2>Experience &amp; education<b>.</b></h2>
+        <div class="timeline">
+          <article>
+            <small>Jan 2026 – Present · Bengaluru</small>
+            <div>
+              <h3>Technical Lead · IEEE EMBS BMSIT</h3>
+              <p>
+                I organize technical events and help students develop prototypes. I also collaborated with
+                Rithesh S and Harshit N M on
+                <a href="https://github.com/adithyasp1668-a11y/SZK-AeroX">SZK-AeroX ↗</a>, an interactive
+                website presenting a rescue drone.
+              </p>
+            </div>
+          </article>
+          <article>
+            <small>IEEE RAS · Student chapter</small>
+            <div>
+              <h3>Computer Vision Engineer</h3>
+              <p>I contribute to the perception system for our student chapter’s Mars Rover project.</p>
+            </div>
+          </article>
+          <article>
+            <small>Oct 2024 – Aug 2028 (expected)</small>
+            <div>
+              <h3>BMS Institute of Technology and Management</h3>
+              <p>B.E. in Electronics and Communication Engineering</p>
+            </div>
+          </article>
+          <article>
+            <small>Class XII · 96%</small>
+            <div>
+              <h3>Sri Adichunchanagiri Independence PU College</h3>
+              <p>I played football alongside my studies.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="awards" class="wrap split">
+        <img src="award.webp" alt="VLSI hackathon team award" />
+        <div>
+          <div class="label">07 / Achievements</div>
+          <h2>Third place<b>.</b></h2>
+          <h3>VLSI Technovation 2K26</h3>
+          <p>
+            Our team, LogicNova, earned third place with SafeCharge, a system that tracks voltage, current and
+            temperature to flag unsafe adapter conditions.
+          </p>
+          <a class="btn" href="https://github.com/adithyasp1668-a11y/safecharge">Explore SafeCharge ↗</a>
+        </div>
+      </section>
+      <section id="rescue" class="wrap split">
+        <img loading="lazy" src="rescue-drone.webp" alt="Autonomous rescue drone project" />
+        <div>
+          <div class="label">Smart India Hackathon</div>
+          <h2>1 of 45 teams<b>.</b></h2>
+          <h3>Autonomous sound-based rescue drone</h3>
+          <p>
+            We made the shortlist with a drone designed to locate people who can be heard but are hard to see.
+            Our prototype uses two INMP441 microphones to estimate the direction of a call for help. It
+            combines audio cues with camera detections, while LiDAR and ultrasonic sensors help the drone
+            detect obstacles.
+          </p>
+          <div class="row" style="flex-wrap: wrap; gap: 12px">
+            <a
+              class="btn fill"
+              href="https://www.youtube.com/watch?v=_5looDQ8a0s"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Watch the Smart India Hackathon rescue drone on YouTube"
+              >▶ Watch on YouTube</a
+            ><a class="btn" href="https://github.com/adithyasp1668-a11y/rescue-drone">Explore the drone ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap" id="contact">
+        <div class="label">08 / Contact</div>
+        <h2>Let’s work together<b>.</b></h2>
+        <p>
+          Have an idea or an interesting engineering challenge? Let's build something meaningful together.
+        </p>
+        <div class="row" style="flex-wrap: wrap; gap: 16px">
+          <a class="btn fill" href="mailto:adithyasp1668@gmail.com">adithyasp1668@gmail.com ↗</a
+          ><a class="btn" href="tel:+918277239311">Call +91 82772 39311 ↗</a>
+        </div>
+        <div class="social row">
+          <a href="https://github.com/adithyasp1668-a11y" aria-label="GitHub"
+            ><svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M9 22v-4c-4 1-4-2-6-2m12 6v-4c0-1-.4-2-1-2 3-.4 6-1.4 6-6 0-1-.3-2-1.3-3 .4-1 .4-2 0-3-1 0-2 .3-3.3 1a13 13 0 0 0-7 0Q6 3.5 5 4c-.4 1-.4 2 0 3Q3.5 8.5 4 11q.3 4 6 5c-.6.5-1 1-1 2"
+              /></svg
+            >GitHub ↗</a
+          ><a href="https://www.linkedin.com/in/adithya-s-p-066628357/" aria-label="LinkedIn"
+            ><svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 3h18v18H3z M7 10v7M7 7v.3M11 17v-7m0 3c0-4 6-4 6 0v4" /></svg
+            >LinkedIn ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="row wrap">© Adithya S P<a href="#home">Back to top ↑</a></footer>
+    <script src="scene.js"></script>
+    <script src="data.js"></script>
+    <script src="stories.js"></script>
+    <script src="gallery.js"></script>
+    <script src="portfolio.js"></script>
+  </body>
+</html>

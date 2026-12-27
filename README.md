@@ -8,7 +8,9 @@ No build or package installation is required. Keep the files together. GitHub an
 
 ## Editing guide
 
-- index.html contains the main page, profile, contact details and base styles.
+- index.html contains the main page, profile, contact details and resume links.
+- portfolio.css and portfolio.js control layout, navigation and motion.
+- assets/resumes contains the five downloadable PDFs.
 - scene.js draws the 3D animation and handles the cursor.
 - data.js defines the project list, images and GitHub repository names.
 - stories.js contains the detailed project explanations keyed by repository name.
