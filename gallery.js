@@ -12,6 +12,7 @@ const categories = [
   "CAD",
   "Robotics",
   "PCB",
+  "RF · IoT",
   "Edge AI",
   "AI",
   "VLSI",

@@ -102,6 +102,15 @@ const projects = [
     "image": "Pcb_Design.webp"
   },
   {
+    "name": "VantEdge · RF Dashboard",
+    "repo": "rf-dashboard",
+    "description": "I worked on data processing for Team VantEdge’s campus RF map, which helps distinguish weak signals from high background noise.",
+    "tech": "ESP32 · TypeScript · Next.js",
+    "image": "vantedge.jpeg",
+    "fit": true,
+    "live": "https://vantedge.vercel.app/"
+  },
+  {
     "name": "Motor Monitor",
     "repo": "miniproject",
     "description": "An edge computing prototype that collects sensor readings from a brushless DC motor and explores how to predict faults before failure.",
