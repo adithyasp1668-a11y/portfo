@@ -1,5 +1,14 @@
 const projects = [
   {
+  "name": "ChipForge AI",
+  "repo": "chipforge-ai",
+  "description": "A browser-based Verilog studio for finding hardware bugs, inspecting waveforms and checking AI-suggested repairs.",
+  "tech": "Verilog · Icarus Verilog · Yosys",
+  "image": "chipforge.png",
+  "fit": true,
+  "live": "https://chipforge-ai-nnia.vercel.app/"
+},
+  {
   "name": "CareFlow · AI Hospital Reception",
   "repo": "careflow_hospital_reception_ai",
   "description": "Patients can speak or type to Mira to book a visit, check their queue position and find the right room.",

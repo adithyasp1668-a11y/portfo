@@ -1,5 +1,13 @@
 // Repository key → purpose, three stages, engineering note, additional tools.
 const stories = {
+"chipforge-ai":[
+  "A four-bit shift register passed all 34 sampled checks but still lost data when disabled. I built ChipForge AI to help students see how a circuit can pass simulation and still have a bug.",
+  "Choose a circuit specification, review its ports and edit the Verilog. For a quick demo, sign in with Google, choose the 4-bit counter and select Load bug.",
+  "Icarus Verilog runs the testbench. Python models compute expected values independently. The waveform and results table show where the outputs diverge.",
+  "Verilator checks the code and Yosys compares it with a reference design. When Yosys finds a mismatch, you can trace the failing input sequence clock by clock.",
+  "Yosys exposed the shift-register fault that simulation missed. The public demo includes built-in examples. Approved users can also compare an Agnes AI repair with their original code after it passes simulation and the supported formal check.",
+  "Python · Verilator · Graphviz · Agnes AI"
+],
 careflow_hospital_reception_ai:["A visit can involve several trips to reception just to check a time, find a room or ask about a queue. CareFlow brings those tasks into a single patient portal.","After signing in, a patient can browse doctors or ask Mira for help by voice or text.","The Node.js service checks the session and manages bookings, waitlists and queue updates in SQLite. Staff can handle requests that need a person.","Patients can review appointments, open a QR visit pass and follow a room map. The browser receives updates as the queue changes.","The screenshots show the interface with demo data. Use fictional information only when exploring the live demo. Firebase authentication and Firestore sync are optional features.","Firebase Authentication · Firestore · Speech transcription · QR passes"],
 
 space:["A small impact can leave damage that is hard to see. This tabletop spacecraft model explores how a compartment could react to both a strike and a change in pressure.","Four piezoelectric sensors pick up impacts. Two BMP280 sensors track pressure and temperature.","An ESP32 collects the readings. A Raspberry Pi logs the data so changes can be compared over time.","Servo motors demonstrate how an affected compartment could be isolated.","The PYNQ-Z2 board supports FPGA experiments. The model demonstrates the response on a bench, with no claim of flight qualification.","BMP280 · PYNQ-Z2 · Servos"],
