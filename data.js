@@ -61,8 +61,9 @@ const projects = [
   {
     "repo": "Exhibit",
     "name": "Exhibit",
-    "description": "Investigate a cloud alert with Gemini, trace possible causes to telemetry and review a proposed response.",
-    "tech": "Gemini · Cloud observability",
+    "description": "Trace a production outage from the first alert to the evidence behind a diagnosis, then test a proposed fix before deployment.",
+    "tech": "Next.js · FastAPI · Gemini",
+    "live": "https://exhibit-smoky.vercel.app/",
     "image": "exhibit.webp",
     "fit": true
   },
