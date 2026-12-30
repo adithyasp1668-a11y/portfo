@@ -158,7 +158,9 @@ const projects = [
     "repo": "notex",
     "description": "A marketplace where students can upload original course notes, set a price and sell directly to classmates.",
     "tech": "React · TypeScript · Supabase",
-    "image": ""
+    "image": "notex.webp",
+    "fit": true,
+    "live": "https://notex-j7q9.vercel.app/"
   },
   {
     "name": "PillBox",
